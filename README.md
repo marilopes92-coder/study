@@ -82,3 +82,38 @@ tests/                testes (node --test)
 ```
 
 Todos os dados ficam no `localStorage` do aparelho. Use **Ajustes → Backup** para exportar/importar o progresso.
+
+---
+
+# 🇩🇪 Grammatik-Trainer (pasta `alemao/`)
+
+Sistema de aprendizagem de **gramática alemã** para quem já estudou o idioma e quer **consolidar e aprimorar**
+o conhecimento prévio. Publicado junto com o app principal, em `<endereço do site>/alemao/`.
+
+| Recurso | Como funciona |
+|---|---|
+| **Diagnóstico** | 2 questões por tópico dos níveis escolhidos (A1–B2). Mostra o que você já domina e o que precisa reforçar. |
+| **29 tópicos explicados em português** | Do gênero dos substantivos ao Konjunktiv I: regras, tabelas, exemplos com áudio (🔊) e **pegadinhas típicas de quem fala português**. |
+| **266 exercícios** | Múltipla escolha, lacunas (com teclas ä ö ü ß), montar frases (ordem das palavras) e corrigir frases erradas. Cada resposta traz explicação. |
+| **Correção tolerante** | Aceita maiúsculas/pontuação diferentes e “ae/oe/ue/ss” no lugar de “ä/ö/ü/ß” (avisando a grafia certa), mas nunca aceita uma terminação errada (*den* × *dem*). |
+| **Repetição espaçada** | Caixas de Leitner: o que você erra volta no dia seguinte; o que acerta volta em 1, 3, 7, 16 e 35 dias. Erros também se repetem no fim do treino. |
+| **Treino do dia** | Revisões vencidas + questões novas do tópico em foco, priorizando: tópicos errados no diagnóstico → não testados → acertados. |
+| **Progresso** | Domínio por tópico e por nível, caderno de erros (com treino só dos erros), sequência de dias e backup. |
+| **Tabelas** | Artigos, pronomes, preposições por caso, terminações de adjetivos, ordem das palavras e 51 verbos fortes com busca. |
+
+Tópicos: **A1** gênero, presente, posição do verbo (V2), negação, acusativo, verbos separáveis, modais, possessivos ·
+**A2** dativo, preposições, Wechselpräpositionen, Perfekt, subordinadas, conectores, reflexivos, comparativo, declinação dos adjetivos, als/wenn/wann ·
+**B1** Präteritum, relativas, Konjunktiv II, passiva, infinitivo com zu, verbos com preposição, genitivo, Plusquamperfekt ·
+**B2** n-Deklination, Konjunktiv I, conectores duplos.
+
+```
+alemao/index.html            casca do app
+alemao/js/topics-basico.js   tópicos A1–A2 (explicação + exercícios)
+alemao/js/topics-avancado.js tópicos B1–B2
+alemao/js/grammar.js         índice, tabelas de consulta e verbos fortes
+alemao/js/engine.js          correção, repetição espaçada, diagnóstico, plano diário (sem DOM, testado)
+alemao/js/app.js             interface
+tests/alemao.test.js         testes do motor e da integridade de todo o conteúdo
+```
+
+Para rodar localmente: `npm start` e abra http://localhost:8080/alemao/. O progresso fica no `localStorage` do aparelho.

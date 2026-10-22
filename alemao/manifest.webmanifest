@@ -1,0 +1,14 @@
+{
+  "name": "Grammatik-Trainer — gramática alemã",
+  "short_name": "Grammatik",
+  "description": "Treino de gramática alemã A1–B2 com diagnóstico e repetição espaçada.",
+  "lang": "pt-BR",
+  "start_url": "./#hoje",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6fa",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
