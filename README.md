@@ -117,3 +117,32 @@ tests/alemao.test.js         testes do motor e da integridade de todo o conteúd
 ```
 
 Para rodar localmente: `npm start` e abra http://localhost:8080/alemao/. O progresso fica no `localStorage` do aparelho.
+
+---
+
+# 💉 Fichas de Quimio (pasta `quimio/`)
+
+Fichas e flashcards de **quimioterápicos sob o ângulo de quem administra**: enfermeiros que estão aprendendo a
+administrar quimioterapia. Publicado junto com o app principal, em `<endereço do site>/quimio/`.
+
+| Recurso | Como funciona |
+|---|---|
+| **34 fichas** | 7 fichas de princípios (checagem e dupla conferência, acesso venoso, extravasamento, hipersensibilidade, biossegurança/EPI, NVIQ, toxicidades e orientações) + 27 fármacos. |
+| **Ficha de cada fármaco** | Classificação tecidual (vesicante/irritante), potencial emetogênico, preparo e material (diluente, equipo sem PVC, filtro, luz), pré-medicação, administração, toxicidades, cuidados de enfermagem e alerta de segurança. |
+| **170 flashcards** | Pergunta → resposta → autoavaliação (“lembrei”/“não lembrei”). Atalhos: espaço, 1 e 2. |
+| **Repetição espaçada** | Caixas de Leitner (1, 3, 7, 16 e 35 dias); o que você esquece volta no dia seguinte. Treino de pontos fracos. |
+| **Consulta rápida** | Tabelas de vesicantes/irritantes, potencial emetogênico, cuidados especiais de preparo/infusão e antídotos. |
+
+Fármacos: ciclofosfamida, ifosfamida, cisplatina, carboplatina, oxaliplatina, dacarbazina · metotrexato, 5-FU,
+capecitabina, citarabina, gencitabina, pemetrexede · doxorrubicina, epirrubicina/daunorrubicina, bleomicina, mitomicina ·
+vincristina, vimblastina, vinorelbina · paclitaxel, docetaxel · etoposídeo, irinotecano · rituximabe, trastuzumabe,
+bevacizumabe, asparaginase.
+
+> ⚠️ Material de estudo: doses, diluições e tempos de infusão variam. Siga sempre a prescrição, o protocolo institucional e a bula.
+
+```
+quimio/js/fichas.js   conteúdo das fichas, cartões e tabelas de consulta
+quimio/js/engine.js   repetição espaçada, sessão, domínio (sem DOM, testado)
+quimio/js/app.js      interface
+tests/quimio.test.js  testes do motor e da integridade do conteúdo
+```

@@ -1,0 +1,14 @@
+{
+  "name": "Fichas de Quimio — enfermagem",
+  "short_name": "Fichas Quimio",
+  "description": "Fichas e flashcards de quimioterápicos para enfermeiros que administram quimioterapia.",
+  "lang": "pt-BR",
+  "start_url": "./#hoje",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6fa",
+  "theme_color": "#7c2d6b",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
