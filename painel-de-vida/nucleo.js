@@ -44,7 +44,7 @@ function estado() {
   const t = a.join(''); if ($('avisos').dataset.t !== t) { $('avisos').innerHTML = t; $('avisos').dataset.t = t; }
 }
 const MOTIVO = {quota_exceeded: 'O espaço do banco de dados acabou.', invalid_argument: 'O registro foi recusado (sua conta pode estar só com permissão de visualização).', revoked: 'A conexão com o banco foi encerrada. Recarregue a página.', unavailable: 'Sem conexão com o servidor.', resource_exhausted: 'Muitas gravações seguidas. Espere um instante.'};
-// op: 'set' | 'update' | 'delete'. Uma gravação por vez em cada registro.
+// op: 'set' | 'update' | 'delete' | 'junta' (atualiza, ou cria se ainda não existe; só usar depois de carregou()). Uma gravação por vez em cada registro.
 function grava(op, c, id, dados, rot) {
   if (!db || !uid) { morto ||= 'Não consegui conectar ao banco de dados, então nada pode ser salvo agora. Abra o painel com a sua conta Claude conectada.'; estado(); return Promise.resolve(false); }
   const k = c + '/' + id;
@@ -52,7 +52,7 @@ function grava(op, c, id, dados, rot) {
     gravando++; estado();
     let lento = false; const t = setTimeout(() => { lento = true; lentos++; estado(); }, 12000);
     try {
-      const vai = () => op === 'delete' ? col(c).doc(id).delete() : col(c).doc(id)[op](dados);
+      const vai = () => op === 'delete' ? col(c).doc(id).delete() : op === 'junta' ? col(c).doc(id)[um(c, id) ? 'update' : 'set'](dados) : col(c).doc(id)[op](dados);
       try { await vai(); } catch (e) { if (!['unavailable', 'resource_exhausted'].includes(e?.code)) throw e; await pausa(900 + Math.random() * 900); await vai(); }
       return true;
     } catch (e) { falhas.push({op, c, id, dados, rot: rot || 'registro', msg: MOTIVO[e?.code] || 'O servidor não respondeu.'}); return false; }
@@ -186,6 +186,11 @@ function iniciar() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') ACOES.fechaMenu(); });
   $('dlg').addEventListener('submit', envia); $('dlg').addEventListener('input', mostraCampos); $('dlg').addEventListener('close', () => F = null);
   $('q').addEventListener('input', busca);
+  document.addEventListener('change', e => {
+    const s = e.target, {campo, c, id} = s.dataset || {}; if (!campo) return;
+    let v = s.value; if (s.type === 'number') { v = parseFloat(v); if (!(v >= 0)) { s.blur(); return desenha(); } }
+    s.blur(); const parte = {[campo]: v}; ESQ[c].aoMudar?.(parte, um(c, id)); muda(c, id, parte);
+  });
   addEventListener('hashchange', rota);
   let dia = hoje(); setInterval(() => { if (document.hidden || $('dlg').open) return; if (UI.sec === 'inicio' || dia !== hoje()) { dia = hoje(); desenha(); } }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) agenda(); });

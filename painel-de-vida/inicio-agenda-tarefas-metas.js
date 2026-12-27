@@ -57,7 +57,10 @@ const FONTES = [
   d => { const f = feriados(+d.slice(0, 4))[d]; return f ? [{t: f, cor: 'terra', sub: 'Feriado ou data nacional', dia: d}] : []; },
   d => todos('aniversarios').filter(a => noAno(+d.slice(0, 4), a.mes, a.dia) === d).map(a => ({c: 'aniversarios', id: a.id, t: 'Aniversário: ' + a.nome, cor: 'marrom', sub: a.anoNasc ? `faz ${+d.slice(0, 4) - a.anoNasc} anos` : 'Aniversário', dia: d})),
   d => todos('tarefas').filter(t => t.prazo === d).map(t => ({c: 'tarefas', id: t.id, t: 'Prazo: ' + t.titulo, cor: 'verde', sub: 'Tarefa', feito: t.feito, dia: d}))];
-const noDia = d => [...FONTES.flatMap(f => f(d)), ...evs(d)];
+// datas únicas de outras seções (provas, prazos): funções que devolvem [{c,id,t,ini,fim,cor,sub,feito,dia}]
+const DATADOS = [];
+const comp = d => [...evs(d), ...DATADOS.flatMap(f => f()).filter(i => i.dia === d)].sort((a, b) => (a.ini || '').localeCompare(b.ini || ''));
+const noDia = d => [...FONTES.flatMap(f => f(d)), ...comp(d)];
 const attr = i => i.id ? `type="button" data-a="editar" data-c="${i.c}" data-id="${h(i.id)}" data-dia="${i.dia}"` : 'type="button" disabled';
 const hora = i => i.ini ? i.ini + (i.fim ? '–' + i.fim : '') : 'dia inteiro';
 const chip = i => `<button class="ev c-${i.cor} ${i.feito ? 'feito' : ''}" ${attr(i)}>${i.ini ? `<small>${hora(i)}</small>` : ''}${h(i.t)}</button>`;
@@ -70,8 +73,8 @@ function faixas(l) { // distribui horários que se sobrepõem
   if (grupo.length) fecha(); return l;
 }
 function proximos(n) { // horário fixo aparece uma vez só
-  const r = [], visto = new Set();
-  for (let k = 0; k < 800 && r.length < n; k++) { const d = mais(hoje(), k); for (const i of evs(d)) { if (visto.has(i.id) || i.feito || (k === 0 && i.ini && fimDe(i) <= min(agora()))) continue; visto.add(i.id); r.push(i); } }
+  const r = [], visto = new Set(), fixos = DATADOS.flatMap(f => f());
+  for (let k = 0; k < 800 && r.length < n; k++) { const d = mais(hoje(), k); for (const i of [...evs(d), ...fixos.filter(x => x.dia === d)].sort((a, b) => (a.ini || '').localeCompare(b.ini || ''))) { if (visto.has(i.id + (i.k || '')) || i.feito || (k === 0 && i.ini && fimDe(i) <= min(agora()))) continue; visto.add(i.id + (i.k || '')); r.push(i); } }
   return r.slice(0, n);
 }
 
@@ -129,6 +132,7 @@ function verAgenda() {
   } else {
     const a0 = +H.slice(0, 4), L = []; nav = `<label class="marca-op"><input type="checkbox" id="fer" data-a="fer" ${UI.fer ? 'checked' : ''}>Mostrar feriados</label>`;
     for (const o of todos('eventos')) { const f = d => L.push({c: 'eventos', id: o.id, t: o.titulo, cor: TIPOS[o.tipo] || 'azul', sub: [o.tipo, o.local].filter(Boolean).join(' · '), feito: o.feito, dia: d}); if (o.rep === 'anual') { for (let y = a0; y <= a0 + 5; y++) { const d = noAno(y, +o.data.slice(5, 7), +o.data.slice(8)); if (d >= H && d >= o.data) f(d); } } else if (!o.rep && (o.dataFim || o.data) >= H) f(o.data); }
+    L.push(...DATADOS.flatMap(f => f()).filter(i => i.dia >= H));
     if (UI.fer) for (let y = a0; y <= a0 + 5; y++) for (const [d, n] of Object.entries(feriados(y))) if (d >= H) L.push({t: n, cor: 'terra', sub: 'Feriado ou data nacional', dia: d});
     L.sort((x, y) => x.dia.localeCompare(y.dia));
     c = unicos(L.map(i => i.dia.slice(0, 4))).map(y => `<h2 class="dia-t">${y}</h2><div class="bloco">${L.filter(i => i.dia.startsWith(y)).map(i => linha(i, `${falta(i.dia)}<small>${media(i.dia)}</small>`)).join('')}</div>`).join('') || vazio('Nenhum evento futuro. Os horários semanais ficam na visão Semana.');
