@@ -121,7 +121,7 @@ const dataDe = (c, campo, rot, cor, sub, fim) => () => todos(c).filter(o => o[ca
 DATADOS.push(dataDe('provas', 'data', 'Prova: ', 'terra', o => junta(['Prova', o.modulo, o.local]), o => o.feito), dataDe('etapas', 'prazo', 'TCC: ', 'terra', () => 'Prazo de etapa', o => o.feito), dataDe('grupos', 'prazo', 'Prazo: ', 'marrom', () => 'Grupo de pesquisa', o => o.status === 'concluido'), dataDe('congressos', 'prazo', 'Prazo: ', 'marrom', o => o.tipo, o => o.status !== 'quero'), dataDe('congressos', 'data', '', 'marrom', o => junta([o.tipo, o.local]), o => o.status === 'concluido'));
 SECOES.push(
   {id: 'habitos', nome: 'Hábitos', ic: '<path d="M5 12a7 7 0 0112-5l2 2M19 12a7 7 0 01-12 5l-2-2M19 4v5h-5M5 20v-5h5"/>', ver: verHabitos},
-  {id: 'estudos', nome: 'Estudos', ic: '<path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>', ver: verEstudos},
-  {id: 'academica', nome: 'Vida acadêmica', ic: '<path d="M2 9l10-5 10 5-10 5zM6 11.500V17c3 2.500 9 2.500 12 0v-5.500"/>', ver: verAcademica},
+  {id: 'estudos', nome: 'Estudos', ic: '<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>', ver: verEstudos},
+  {id: 'academica', nome: 'Vida acadêmica', ic: '<path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.5"/>', ver: verAcademica},
   {id: 'idiomas', nome: 'Idiomas', ic: '<path d="M4 5h16v11h-8l-5 4v-4H4zM8 9h8M8 12h5"/>', ver: verIdiomas},
   {id: 'leituras', nome: 'Leituras', ic: '<path d="M6 4h12v17l-6-4-6 4z"/>', ver: verLeituras});

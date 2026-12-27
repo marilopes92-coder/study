@@ -60,7 +60,7 @@ const FONTES = [
 // datas únicas de outras seções (provas, prazos): funções que devolvem [{c,id,t,ini,fim,cor,sub,feito,dia}]
 const DATADOS = [];
 const comp = d => [...evs(d), ...DATADOS.flatMap(f => f()).filter(i => i.dia === d)].sort((a, b) => (a.ini || '').localeCompare(b.ini || ''));
-const noDia = d => [...FONTES.flatMap(f => f(d)), ...comp(d)];
+const noDia = d => [...FONTES.flatMap(f => f(d)), ...comp(d)].map((i, n) => [i, n]).sort((a, b) => (a[0].ini || '').localeCompare(b[0].ini || '') || a[1] - b[1]).map(x => x[0]);
 const attr = i => i.id ? `type="button" data-a="editar" data-c="${i.c}" data-id="${h(i.id)}" data-dia="${i.dia}"` : 'type="button" disabled';
 const hora = i => i.ini ? i.ini + (i.fim ? '–' + i.fim : '') : 'dia inteiro';
 const chip = i => `<button class="ev c-${i.cor} ${i.feito ? 'feito' : ''}" ${attr(i)}>${i.ini ? `<small>${hora(i)}</small>` : ''}${h(i.t)}</button>`;

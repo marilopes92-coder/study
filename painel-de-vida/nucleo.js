@@ -26,7 +26,7 @@ const falta = s => { const n = dif(hoje(), s); return n === 0 ? 'hoje' : n === 1
 
 /* banco: tudo em data/users/<id>/..., área que só a própria conta lê */
 const DADOS = {}, ESQ = {}, SECOES = [], ACOES = {}, UI = {sec: 'inicio'};
-let db = null, uid = null, nomeV = '', falhas = [], lentos = 0, gravando = 0, filas = {}, prontas = new Set(), semServidor = false, morto = '';
+let db = null, uid = null, nomeV = '', falhas = [], lentos = 0, gravando = 0, filas = {}, prontas = new Set(), semServidor = false, morto = '', versao = 0;
 const col = c => db.collection(`data/users/${uid}/l/${c}`);
 const todos = c => [...(DADOS[c]?.values() || [])];
 const um = (c, id) => DADOS[c]?.get(id);
@@ -78,6 +78,7 @@ function aviso(t, desfaz) {
 function assina(c) {
   col(c).onSnapshot(s => {
     DADOS[c] = new Map(s.docs.map(d => [d.id, {...d.data(), id: d.id}]));
+    versao++;
     if (!s.metadata.fromCache) { prontas.add(c); if (prontas.size === Object.keys(ESQ).length) { semServidor = false; clearTimeout(tCarga); } }
     estado(); agenda();
   }, e => { morto = 'A conexão com o banco de dados caiu e novos registros não serão salvos. ' + (MOTIVO[e?.code] || '') + ' Recarregue a página.'; estado(); });
@@ -152,7 +153,7 @@ function envia(ev) {
   const erro = falta1 ? `Preencha “${falta1.r}”.` : E.valida?.(o);
   if (erro) { $('f-erro').textContent = erro; $('f-erro').hidden = false; if (falta1) $('f-' + falta1.k).focus(); return; }
   E.campos.forEach(k => { if (k.se && !k.se(o)) o[k.k] = k.t === 'check' ? false : k.t === 'dias' ? [] : k.t === 'number' ? null : ''; });
-  E.ajusta?.(o);
+  E.ajusta?.(o, F.id ? um(F.c, F.id) : null);
   if (F.id) grava('update', F.c, F.id, o, rotulo(F.c, o)); else grava('set', F.c, novoId(), {...o, criado: new Date().toISOString()}, rotulo(F.c, o));
   $('dlg').close();
 }
