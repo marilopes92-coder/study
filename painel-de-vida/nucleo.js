@@ -154,7 +154,8 @@ function envia(ev) {
   if (erro) { $('f-erro').textContent = erro; $('f-erro').hidden = false; if (falta1) $('f-' + falta1.k).focus(); return; }
   E.campos.forEach(k => { if (k.se && !k.se(o)) o[k.k] = k.t === 'check' ? false : k.t === 'dias' ? [] : k.t === 'number' ? null : ''; });
   E.ajusta?.(o, F.id ? um(F.c, F.id) : null);
-  if (F.id) grava('update', F.c, F.id, o, rotulo(F.c, o)); else grava('set', F.c, novoId(), {...o, criado: new Date().toISOString()}, rotulo(F.c, o));
+  if (F.id) grava('update', F.c, F.id, o, rotulo(F.c, o));
+  else { const n = novoId(); grava('set', F.c, n, {...o, criado: new Date().toISOString()}, rotulo(F.c, o)); if (F.inbox) muda('inbox', F.inbox, {status: 'enviado', c: F.c, alvo: n}); }
   $('dlg').close();
 }
 
@@ -198,7 +199,7 @@ function iniciar() {
   const volta = d => {
     if (d?.UI) Object.assign(UI, d.UI);
     rota(); estado(); conecta();
-    if (d?.F) { const t = setInterval(() => { if (d.F.id && !um(d.F.c, d.F.id)) return; clearInterval(t); abre(d.F.c, d.F.id, d.F.v, d.F.dia); }, 200); setTimeout(() => clearInterval(t), 15000); }
+    if (d?.F) { const t = setInterval(() => { if (d.F.id && !um(d.F.c, d.F.id)) return; clearInterval(t); abre(d.F.c, d.F.id, d.F.v, d.F.dia); if (d.F.inbox) F.inbox = d.F.inbox; }, 200); setTimeout(() => clearInterval(t), 15000); }
   };
   const hot = window.claude?.hot;
   hot?.snapshot?.(() => ({UI, F: F ? {...F, v: valoresForm()} : null}));

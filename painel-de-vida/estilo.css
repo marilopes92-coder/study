@@ -162,3 +162,9 @@ input.valor{width:140px!important}
 :root[data-tema=dark] .linhaG polyline{stroke:#6aa7e0}
 .segc{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;color:inherit;text-decoration:none}.segc b{font:800 42px/1 var(--tit)}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;border-top:1px solid var(--linha);padding:8px 0}.stack td{border:0;padding:0;order:3;font-size:14px;color:var(--fraco)}.stack td:nth-child(2){order:1;flex:1 1 55%;font-size:16px;color:var(--ink)}.stack .num{order:2;font-size:16px;color:var(--ink)}.plan.ano{font-size:13.5px}}
+/* etapa 4 */
+.entrada{background:var(--azul);color:#fff;border-radius:28px;padding:clamp(18px,3vw,30px);margin-bottom:18px;display:grid;gap:12px}.entrada h2{font-size:clamp(26px,4vw,38px)}.entrada input{color:var(--ink);min-height:54px}.entrada ul{columns:2 260px;font-size:15px}
+.resp{flex:1 0 100%;background:var(--verde-c);color:var(--verde-t);border-radius:12px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.graf.seis small,.graf.seis b{visibility:visible!important}
+@media(min-width:900px){nav{gap:1px}nav a{min-height:39px}#menu{gap:16px}}
+@media(min-width:900px){[data-drop] .ct{display:flex;flex-wrap:wrap;align-items:center;gap:6px}[data-drop] .ct .pega{order:1;margin-left:auto}[data-drop] .ct .nome{order:2;flex:1 0 100%;width:100%;min-height:0;font-size:15px;text-align:left;hyphens:auto}[data-drop] .ct .rod{order:3;flex:1 0 100%}}
